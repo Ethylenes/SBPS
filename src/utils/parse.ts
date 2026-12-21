@@ -1,17 +1,11 @@
-import { useMemo } from "react";
 import { type Question } from "./types";
 
 export function parseQuestions(input: string): Question[] {
   return [
     {
       flags: [],
-      source: "",
       subjectcode: "B",
-      round: 1,
-      year: 1,
       isTossup: true,
-      isRR: true,
-      isHigh: true,
       isMC: true,
       question: "string",
       imageURL: null,
@@ -35,13 +29,8 @@ export function parseQuestions(input: string): Question[] {
     },
     {
       flags: [],
-      source: "",
       subjectcode: "C",
-      round: 1,
-      year: 1,
       isTossup: true,
-      isRR: true,
-      isHigh: true,
       isMC: true,
       question: "string",
       imageURL: null,

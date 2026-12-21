@@ -1,16 +1,20 @@
 export type SubjectCode = "B" | "P" | "M" | "E" | "ESS" | "C";
 
+export type ParsedResult = {
+  source: string, // ie. SSB
+  year: number,
+  round: number,
+  isRR: boolean,  // RR or DE
+  isHigh: boolean,// HS or MS
+  questions: Question[]
+}
+
 export type Question = {
   // SBPS only
   flags: number[], // figure out flag codes later
 
-  source: string,
   subjectcode: SubjectCode,
-  round: number,
-  year: number,
   isTossup: boolean,
-  isRR: boolean,
-  isHigh: boolean,
   isMC: boolean,
   question: string,
   imageURL: string | null,

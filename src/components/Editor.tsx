@@ -2,11 +2,13 @@ import { type Question } from "../utils/types";
 
 interface EditorProps {
   questions: Question[];
-  onChangeQuestion: (delta: Partial<Question[]>) => void;
+  onUpdateQuestion: (index: number, delta: Partial<Question>) => void;
+  onAddQuestion: (index: number) => void;
+  onDeleteQuestion: (index: number) => void;
   idx: number;
 }
 
-export default function Editor({ questions, onChangeQuestion, idx }: EditorProps) {
+export default function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQuestion, idx }: EditorProps) {
 
   return (
     <div>
