@@ -6,6 +6,7 @@ import { parseQuestions } from "./utils/parse";
 import { SettingsContext } from "./utils/context";
 import { useSettings } from "./hooks/useSettings";
 
+import  Settings  from "./components/Settings";
 import FileUploader from './components/FileUploader';
 import Editor from './components/Editor';
 
@@ -42,7 +43,7 @@ export default function App() {
   }, [extractedText, setQuestions]);
 
   return (
-    <SettingsContext.Provider value={{settings, useSettings}}>
+    <SettingsContext.Provider value={{settings, setSettings}}>
       <div className="px-5 py-5">
         <FileUploader
           onFileUpload={handleFileUpload}
@@ -67,6 +68,7 @@ export default function App() {
           </button>
         </div>
       </div>
+      <Settings />
     </SettingsContext.Provider>
   )
 }

@@ -6,6 +6,8 @@ export type Settings = {
   clearQuestion: string;
   exitInputRef: string;
   toggleLatex: string;
+  apiURL: string;
+  apiKey: string;
   // toggle MCQ vs Short Ans
   // toggle Ordered, Unordered
   //
@@ -17,6 +19,8 @@ export const DEFAULT_SETTINGS: Settings = {
   clearQuestion: "c",
   exitInputRef: "CapsLock",
   toggleLatex: "q",
+  apiURL: "",
+  apiKey: "",
 }
 
 export function useSettings() {
