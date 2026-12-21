@@ -19,7 +19,7 @@ export function useEditQuestions() {
       {...DEFAULT_QUESTION, subjectcode: questions[index].subjectcode},
       ...prev.slice(index + 1),
     ]);
-  }, []);
+  }, [questions]);
 
   return {
     questions,
