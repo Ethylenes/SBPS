@@ -1,6 +1,6 @@
 import { useContext } from 'react';
-import { SettingsContext } from "../utils/context";
-import { type Settings, DEFAULT_SETTINGS } from "../hooks/useSettings";
+import { type Settings } from "../hooks/useSettings";
+import { SettingsContext } from '../utils/context';
 
 
 export default function Settings() {
