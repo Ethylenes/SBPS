@@ -12,6 +12,7 @@ export type ParsedResult = {
 export type Question = {
   // SBPS only
   flags: number[], // figure out flag codes later
+  // TODO: export final json without flags
 
   subjectcode: SubjectCode,
   isTossup: boolean,
