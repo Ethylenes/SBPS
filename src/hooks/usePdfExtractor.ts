@@ -30,7 +30,6 @@ export function usePdfExtractor() {
 
         const text = await getPdfText(file);
         setExtractedText(text);
-        console.log(text);
       } catch (err) {
         console.error('Error extracting PDF text:', err);
         setError('Failed to extract text from the PDF.');

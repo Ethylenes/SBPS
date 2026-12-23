@@ -1,4 +1,4 @@
-export type SubjectCode = "B" | "P" | "M" | "E" | "ESS" | "C";
+export type SubjectCode = "B" | "P" | "M" | "E" | "ES" | "C";
 
 export type ParsedResult = {
   source: string, // ie. SSB
@@ -12,6 +12,7 @@ export type ParsedResult = {
 export type Question = {
   // SBPS only
   flags: number[], // figure out flag codes later
+  // TODO: make this a set
   // TODO: export final json without flags
 
   subjectcode: SubjectCode,

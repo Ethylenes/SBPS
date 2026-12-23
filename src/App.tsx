@@ -35,7 +35,7 @@ export default function App() {
       return;
     }
     try {
-      setQuestions(parseQuestions(extractedText));
+      setQuestions(parseQuestions(extractedText, [], false));
     } catch (err) {
       setQuestions([]);
       console.log(`Error occurred ${err}`)
