@@ -28,7 +28,7 @@ const SubjectMap: Record<string, [SubjectCode, string[]]> = {
   ]],
 };
 
-export function getSubjectcode(rawQuestion: string): [SubjectCode, string] {
+export function getSubjectcode(rawQuestion: string, flags: number[], i: number): [SubjectCode | null, string] {
   for (const [subjectCode, aliases] of Object.values(SubjectMap)) {
     // Longest patterns first
     const pattern = [...aliases].sort((a, b) => b.length - a.length).join("|");
@@ -40,5 +40,7 @@ export function getSubjectcode(rawQuestion: string): [SubjectCode, string] {
     }
   }
 
-  throw new Error(`No subject found at the start of question: "${rawQuestion}"`);
+  console.error(`No subject found at the start of question ${i}`);
+  flags.push(404);
+  return [null, rawQuestion.trim()];
 }

@@ -18,25 +18,12 @@ function processRawQuestions(rawQuestions: string[], removalMatches: string[], i
     removalMatches.forEach((pattern) => {rawQuestions[i] = rawQuestions[i].replace(pattern, "").trim();});
 
     let subjectCode = null;
-    try {
-      [subjectCode, rawQuestions[i]] = getSubjectcode(rawQuestions[i]);
-    } catch (err) {
-      console.log(`Question ${i}: ${err}`);
-      flags.push(404);
-    }
+    [subjectCode, rawQuestions[i]] = getSubjectcode(rawQuestions[i], flags, i);
     console.log(subjectCode);
 
-    let isMC = false;
-    try {
-      [isMC, rawQuestions[i]] = getMC(rawQuestions[i]);
-    } catch (err) {
-      console.log(`Question ${i}: ${err}`);
-      flags.push(404);
-    }
+    let isMC: boolean;
+    [isMC, rawQuestions[i]] = getMC(rawQuestions[i], flags, i);
     console.log(isMC);
-
-    console.log(rawQuestions[i]);
-
   }
   return result;
 }

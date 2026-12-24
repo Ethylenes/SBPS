@@ -15,7 +15,7 @@ export type Question = {
   // TODO: make this a set
   // TODO: export final json without flags
 
-  subjectcode: SubjectCode,
+  subjectcode: SubjectCode | null,
   isTossup: boolean,
   isMC: boolean,
   question: string,
