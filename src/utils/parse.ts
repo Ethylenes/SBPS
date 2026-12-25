@@ -1,5 +1,5 @@
 import { type Question } from "./types";
-import { getT, getSubjectcode, getMC } from "./parsing";
+import { getT, getSubjectcode, getMC, arms } from "./parsing";
 // function loadFromJson(jsonData: JsonData)
 // need to figure out the json format for exporting
 
@@ -7,7 +7,7 @@ function processRawQuestions(rawQuestions: string[], removalMatches: string[], i
   const result: Question[] = [];
 
   for (let i = 0; i < rawQuestions.length; i++) {
-    const T = getT(i, isAllTossup);
+    const isT = getT(i, isAllTossup);
     const VB_loc = "";
     const flags: number[] = [];
 
@@ -19,11 +19,14 @@ function processRawQuestions(rawQuestions: string[], removalMatches: string[], i
 
     let subjectCode = null;
     [subjectCode, rawQuestions[i]] = getSubjectcode(rawQuestions[i], flags, i);
-    console.log(subjectCode);
 
     let isMC: boolean;
     [isMC, rawQuestions[i]] = getMC(rawQuestions[i], flags, i);
-    console.log(isMC);
+
+    const [question, W, X, Y, Z, AnsWXYZ, Acc, DoNotAcc, OrderMatters, Choices] = arms(rawQuestions[i], isMC, flags, i);
+    const questionobject = { flags: flags, subjectcode: subjectCode, isTossup: isT, isMC: isMC, question: question, imageURL: null, W: W, X: X, Y: Y, Z: Z, AnsWXYZ: AnsWXYZ, Acc: Acc, DoNotAcc: DoNotAcc, OrderMatters: OrderMatters, Choices: Choices };
+    // console.log(questionobject);
+    result.push(questionobject);
   }
   return result;
 }
