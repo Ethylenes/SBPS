@@ -34,8 +34,5 @@ export type Question = {
 
   // Numerical
   OrderMatters: boolean | null;
-  I: string | null;
-  II: string | null;
-  III: string | null;
-  IV: string | null;
+  Choices: string[] | null;
 }

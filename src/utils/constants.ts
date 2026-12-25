@@ -14,8 +14,5 @@ export const DEFAULT_QUESTION: Question = {
   Acc: [],
   DoNotAcc: [],
   OrderMatters: null,
-  I: null,
-  II: null,
-  III: null,
-  IV: null
+  Choices: null,
 }
