@@ -38,7 +38,7 @@ export function parseQuestions(extractedText: string, removalMatches: string[], 
     // split by TOSS UP and BONUS
     // ignore anything before the first TOSS UP
     const rawQuestions: string[] = (extractedText).split(/TOSS UP|TOSS - UP|TOSSUP|TOSS-UP|VISUAL BONUS|BONUS/).filter((_, i) => i !== 0);
-    processRawQuestions(rawQuestions, removalMatches, isAllTossup)
+    return processRawQuestions(rawQuestions, removalMatches, isAllTossup)
   }
   return [
     {

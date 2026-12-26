@@ -8,7 +8,13 @@ interface EditorProps {
   idx: number;
 }
 
-export default function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQuestion, idx }: EditorProps) {
+export function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQuestion, idx }: EditorProps) {
+
+  const MCQEditor = () => {
+    return (<div>
+
+    </div>)
+  }
 
   return (
     <div>

@@ -9,7 +9,7 @@ interface FileUploaderProps {
   resetState: () => void;
 }
 
-export default function FileUploader({onFileUpload, isProcessing, hasContent, error, resetState}: FileUploaderProps) {
+export function FileUploader({onFileUpload, isProcessing, hasContent, error, resetState}: FileUploaderProps) {
   const [isDragActive, setIsDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 

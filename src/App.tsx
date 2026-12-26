@@ -1,33 +1,17 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-import { usePdfExtractor } from './hooks/usePdfExtractor';
-import { useEditQuestions } from "./hooks/useEditQuestions";
 import { parseQuestions } from "./utils/parse";
 import { SettingsContext } from "./utils/context";
-import { useSettings } from "./hooks/useSettings";
+import { usePdfExtractor, useEditQuestions, useSettings } from "./hooks";
 
-import  Settings  from "./components/Settings";
-import FileUploader from './components/FileUploader';
-import Editor from './components/Editor';
+import { Settings, FileUploader, Editor } from "./components";
 
 export default function App() {
   const { settings, setSettings } = useSettings();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const { extractedText, isProcessing, error, handleFileUpload, resetState } = usePdfExtractor();
 
-  const {
-    extractedText,
-    isProcessing,
-    error,
-    handleFileUpload,
-    resetState,
-  } = usePdfExtractor();
-
-  const {
-    questions,
-    setQuestions,
-    updateQuestion,
-    deleteQuestion,
-    addQuestion
-  } = useEditQuestions()
+  const { questions, setQuestions, updateQuestion, deleteQuestion, addQuestion } = useEditQuestions();
 
   useEffect(() => {
     if (!extractedText) {
@@ -38,37 +22,127 @@ export default function App() {
       setQuestions(parseQuestions(extractedText, [], false));
     } catch (err) {
       setQuestions([]);
-      console.log(`Error occurred ${err}`)
+      console.log(`Error occurred ${err}`);
     }
   }, [extractedText, setQuestions]);
 
+  const [index, setIndex] = useState(-1);
+  const hasQuestions = questions.length > 0;
+
+  const secondaryButton =
+    "rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100";
+
   return (
-    <SettingsContext.Provider value={{settings, setSettings}}>
-      <div className="px-5 py-5">
-        <FileUploader
-          onFileUpload={handleFileUpload}
-          isProcessing={isProcessing}
-          hasContent={!!extractedText}
-          error={error}
-          resetState={resetState}
-        />
-        <Editor
-          questions={questions}
-          onUpdateQuestion={updateQuestion}
-          onAddQuestion={addQuestion}
-          onDeleteQuestion={deleteQuestion}
-          idx={0}
-        />
-        <div>
-          <button>
-            Back
-          </button>
-          <button>
-            Next
+    <SettingsContext.Provider value={{ settings, setSettings }}>
+      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+        <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
+          <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
+            <h1 className="text-lg font-semibold">Science Bowl Packet Scraper</h1>
+            <div className="flex gap-2">
+              {hasQuestions && (
+                <button type="button" onClick={resetState} className={secondaryButton}>
+                  New file
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsSettingsOpen(true)}
+                className={secondaryButton}
+              >
+                Settings
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-8">
+          {hasQuestions ? (
+            <Editor
+              questions={questions}
+              onUpdateQuestion={updateQuestion}
+              onAddQuestion={addQuestion}
+              onDeleteQuestion={deleteQuestion}
+              idx={index}
+            />
+          ) : (
+            <div className="m-auto w-full max-w-md">
+              <FileUploader
+                onFileUpload={handleFileUpload}
+                isProcessing={isProcessing}
+                hasContent={!!extractedText}
+                error={error}
+                resetState={resetState}
+              />
+            </div>
+          )}
+        </main>
+
+        {hasQuestions && (
+          <footer className="sticky bottom-0 border-t border-slate-200 bg-white">
+            <nav className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
+              <button type="button" className={secondaryButton} onClick={() => setIndex(Math.max(index-1, -1))}>
+                Back
+              </button>
+              <span className="text-sm text-slate-500">
+                Question {index} of {questions.length-1}
+              </span>
+              <button
+                type="button"
+                className={`rounded-md ${index+1 < questions.length ? "bg-slate-600" : "bg-slate-400"} px-4 py-2 text-sm font-medium text-white ${index+1 < questions.length ? "hover:bg-slate-700" : "hover:bg-slate-500"}`}
+                onClick={() => setIndex(Math.min(index+1, questions.length-1))}
+              >
+                Next
+              </button>
+            </nav>
+          </footer>
+        )}
+      </div>
+
+      {isSettingsOpen && (
+        <SettingsDrawer onClose={() => setIsSettingsOpen(false)}>
+          <Settings />
+        </SettingsDrawer>
+      )}
+    </SettingsContext.Provider>
+  );
+}
+
+function SettingsDrawer({
+  onClose,
+  children,
+}: {
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => e.target === ref.current && ref.current?.close()}
+      aria-labelledby="settings-title"
+      className="fixed inset-y-0 left-auto right-0 m-0 h-full max-h-none w-full max-w-sm bg-white p-0 shadow-xl backdrop:bg-slate-900/40"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
+          <h2 id="settings-title" className="text-lg font-semibold">
+            Settings
+          </h2>
+          <button
+            type="button"
+            onClick={() => ref.current?.close()}
+            className="rounded-md px-3 py-2 text-sm font-medium hover:bg-slate-100"
+          >
+            Close
           </button>
         </div>
+        <div className="flex-1 overflow-y-auto p-5">{children}</div>
       </div>
-      <Settings />
-    </SettingsContext.Provider>
-  )
+    </dialog>
+  );
 }
