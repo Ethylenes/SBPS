@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import { parseQuestions } from "./utils/parse";
 import { SettingsContext } from "./utils/context";
-import { usePdfExtractor, useEditQuestions, useSettings } from "./hooks";
+import { usePdfExtractor, useEditQuestions, useSettings, useKeybinds } from "./hooks";
 
 import { Settings, FileUploader, Editor } from "./components";
 
@@ -29,8 +29,13 @@ export default function App() {
   const [index, setIndex] = useState(-1);
   const hasQuestions = questions.length > 0;
 
-  const secondaryButton =
-    "rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100";
+  const secondaryButton = "rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100";
+
+
+  const goNext = () => setIndex((i) => Math.min(i + 1, questions.length - 1));
+  const goPrev = () => setIndex((i) => Math.max(i - 1, -1));
+
+  useKeybinds(settings, hasQuestions ? { nextQuestion: goNext, prevQuestion: goPrev } : {});
 
   return (
     <SettingsContext.Provider value={{ settings, setSettings }}>
@@ -80,7 +85,7 @@ export default function App() {
         {hasQuestions && (
           <footer className="sticky bottom-0 border-t border-slate-200 bg-white">
             <nav className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
-              <button type="button" className={secondaryButton} onClick={() => setIndex(Math.max(index-1, -1))}>
+              <button type="button" className={secondaryButton} onClick={goPrev}>
                 Back
               </button>
               <span className="text-sm text-slate-500">
@@ -89,7 +94,7 @@ export default function App() {
               <button
                 type="button"
                 className={`rounded-md ${index+1 < questions.length ? "bg-slate-600" : "bg-slate-400"} px-4 py-2 text-sm font-medium text-white ${index+1 < questions.length ? "hover:bg-slate-700" : "hover:bg-slate-500"}`}
-                onClick={() => setIndex(Math.min(index+1, questions.length-1))}
+                onClick={goNext}
               >
                 Next
               </button>
