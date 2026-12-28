@@ -1,10 +1,10 @@
-import { type Question } from "../types";
+import { type RoundData, type Question } from "../types";
 
 export interface EditorProps {
   questions: Question[];
   onUpdateQuestion: (index: number, delta: Partial<Question>) => void;
-  onAddQuestion: (index: number) => void;
-  onDeleteQuestion: (index: number) => void;
+  roundData: RoundData;
+  onUpdateRoundData: (delta: Partial<RoundData>) => void;
   idx: number;
 }
 

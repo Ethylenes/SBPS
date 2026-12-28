@@ -5,7 +5,7 @@ import { useState } from "react";
 import { LatexRender } from "./editor/latex";
 import { SubjectCode } from "../utils/types";
 
-export function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQuestion, idx }: EditorProps) {
+export function Editor({ questions, onUpdateQuestion, roundData, onUpdateRoundData, idx }: EditorProps) {
 
   // show MCQ, flags, isTossup, question, imageURL
   // add question, remove question
@@ -81,14 +81,47 @@ export function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQue
             />
           </div>
         ) : (
-          <div>Null question</div>
+            <div>Null question
+              <textarea
+                value={roundData.source}
+                onChange={(e) => onUpdateRoundData({source: e.target.value})}
+                rows={1}
+                placeholder="source"
+                className="w-full rounded-lg resize-none"
+              />
+              <input
+                type="number"
+                name="year"
+                step="1"
+                onChange={(e) => onUpdateRoundData({year: Number(e.target.value)})}
+                value={roundData.year}
+              />
+              <input
+                type="number"
+                name="round"
+                step="1"
+                onChange={(e) => onUpdateRoundData({round: Number(e.target.value)})}
+                value={roundData.round}
+              />
+              <select
+                value={roundData.isRR ? "true" : "false"}
+                onChange={(e) => onUpdateRoundData({isRR: e.target.value === "true"})}
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-shadow"
+              >
+                <option value="true">RR</option>
+                <option value="false">DE</option>
+              </select>
+              <select
+                value={roundData.isHigh ? "true" : "false"}
+                onChange={(e) => onUpdateRoundData({isHigh: e.target.value === "true"})}
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-shadow"
+              >
+                <option value="true">High School</option>
+                <option value="false">Middle School</option>
+              </select>
+            </div>
         )
       }
-      source, year, round, isRR, isHigh, progress bar.
-      Add/remove question
-      <button onClick={() => onAddQuestion(idx)}>Add</button>
-      {/*To do: incr index by 1*/}
-      <button onClick={() => onDeleteQuestion(idx)}>Del</button>
     </div>
   )
 }

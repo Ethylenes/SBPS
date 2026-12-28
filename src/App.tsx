@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import { parseQuestions } from "./utils/parse";
 import { SettingsContext } from "./utils/context";
-import { usePdfExtractor, useEditQuestions, useSettings, useKeybinds } from "./hooks";
+import { usePdfExtractor, useEditQuestions, useSettings, useKeybinds, useEditRoundData } from "./hooks";
 
 import { Settings, FileUploader, Editor } from "./components";
 
@@ -12,6 +12,7 @@ export default function App() {
   const { extractedText, isProcessing, error, handleFileUpload, resetState } = usePdfExtractor();
 
   const { questions, setQuestions, updateQuestion, deleteQuestion, addQuestion } = useEditQuestions();
+  const { roundData, updateRoundData } = useEditRoundData();
 
   useEffect(() => {
     if (!extractedText) {
@@ -66,8 +67,8 @@ export default function App() {
             <Editor
               questions={questions}
               onUpdateQuestion={updateQuestion}
-              onAddQuestion={addQuestion}
-              onDeleteQuestion={deleteQuestion}
+              roundData={roundData}
+              onUpdateRoundData={updateRoundData}
               idx={index}
             />
           ) : (
@@ -90,7 +91,7 @@ export default function App() {
                 Back
               </button>
               <span className="text-sm text-slate-500">
-                Question {index} of {questions.length-1}
+                Question {index+1} of {questions.length}
               </span>
               <button
                 type="button"
@@ -100,6 +101,9 @@ export default function App() {
                 Next
               </button>
             </nav>
+            <progress value={index} max={(questions ?? []).length-1} />
+            <button onClick={() => { addQuestion(index);  setIndex((prev) => prev+1)}} className="rounded-lg bg-gray-500 px-5 mx-2">Add</button>
+            <button onClick={() => deleteQuestion(index)}>Del</button>
           </footer>
         )}
       </div>

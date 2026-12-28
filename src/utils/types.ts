@@ -1,12 +1,11 @@
 export type SubjectCode = "B" | "P" | "M" | "E" | "ES" | "C";
 
-export type ParsedResult = {
+export type RoundData = {
   source: string, // ie. SSB
   year: number,
   round: number,
   isRR: boolean,  // RR or DE
   isHigh: boolean,// HS or MS
-  questions: Question[]
 }
 
 export type Question = {

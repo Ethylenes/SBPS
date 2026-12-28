@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export function useStickyState(defaultValue, key) {
+export function useStickyState<T>(defaultValue: T, key: string) {
   /**
    * Use with `const [color, setColor] = useStickyState('blue', 'persisted-color');`
    */

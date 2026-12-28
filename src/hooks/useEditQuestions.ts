@@ -1,8 +1,10 @@
 import { useState, useCallback } from 'react';
 import { type Question } from "../utils/types";
 import { DEFAULT_QUESTION } from '../utils/constants';
+import { useStickyState } from './useStickyState';
 
 export function useEditQuestions() {
+  // const [questions, setQuestions] = useStickyState<Question[]>([], "questions");
   const [questions, setQuestions] = useState<Question[]>([]);
 
   const updateQuestion = useCallback((index: number, changes: Partial<Question>) => {
