@@ -103,8 +103,10 @@ export function FileUploader({onFileUpload, isProcessing, hasContent, error, res
           </>
         ) : isProcessing ? (
           <>
-            <div className="animate-spin mx-auto mb-4">
-              <RefreshCw className="h-12 w-12 text-blue-500" />
+            <div className="flex content-center">
+              <div className="animate-spin mx-auto mb-4">
+                <RefreshCw className="h-12 w-12 text-blue-500" />
+              </div>
             </div>
             <h3 className="text-lg font-medium text-gray-700 mb-2">Processing</h3>
             <p className="text-gray-500">Please Hold...</p>
