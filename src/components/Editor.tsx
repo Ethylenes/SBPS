@@ -3,6 +3,7 @@ import { MCQ } from "./editor/MCQ";
 import { Sans } from "./editor/Sans";
 import { useState } from "react";
 import { LatexRender } from "./editor/latex";
+import { SubjectCode } from "../utils/types";
 
 export function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQuestion, idx }: EditorProps) {
 
@@ -43,7 +44,7 @@ export function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQue
             </select>
             <select
               value={question.subjectcode ?? "null"}
-              onChange={(e) => onUpdateQuestion(idx, { subjectcode: e.target.value })}
+              onChange={(e) => onUpdateQuestion(idx, { subjectcode: e.target.value as SubjectCode })}
               className="w-full px-4 py-2.5 text-sm font-medium rounded-lg border-0 outline-none"
               // style={ }
             >
@@ -60,15 +61,15 @@ export function Editor({ questions, onUpdateQuestion, onAddQuestion, onDeleteQue
               <MCQ
                 question={question}
                 onUpdateQuestion={onUpdateQuestion}
-                onAddQuestion={onAddQuestion}
-                onDeleteQuestion={onDeleteQuestion}
+                idx={idx}
+                latex={latex}
               />
             ) : (
               <Sans
                 question={question}
                 onUpdateQuestion={onUpdateQuestion}
-                onAddQuestion={onAddQuestion}
-                onDeleteQuestion={onDeleteQuestion}
+                idx={idx}
+                latex={latex}
               />
             )}
             <textarea
