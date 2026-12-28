@@ -45,8 +45,9 @@ export default function App() {
             <h1 className="text-lg font-semibold">Science Bowl Packet Scraper</h1>
             <div className="flex gap-2">
               {hasQuestions && (
-                <button type="button" onClick={resetState} className={secondaryButton}>
+                <button type="button" onClick={() => { resetState(); setIndex(-1) }} className={secondaryButton}>
                   New file
+
                 </button>
               )}
               <button
@@ -76,7 +77,7 @@ export default function App() {
                 isProcessing={isProcessing}
                 hasContent={!!extractedText}
                 error={error}
-                resetState={resetState}
+                resetState={() => { resetState(); setIndex(-1) }}
               />
             </div>
           )}
