@@ -16,8 +16,8 @@ function letterToPartial(l: "W" | "X" | "Y" | "Z", str: string) {
 
 export function MCQ({ question, onUpdateQuestion, idx, latex } : SpecificEditorProps) {
   return (<div>
-    {question != null ?
-      (<div>
+    {question !== null && (
+      <div>
         {['W', 'X', 'Y', 'Z'].map((letter) => (
           <div key={letter}>
             <label className="block text-xs font-medium text-gray-600 mb-1">{letter})</label>
@@ -31,10 +31,7 @@ export function MCQ({ question, onUpdateQuestion, idx, latex } : SpecificEditorP
             {latex && eval("question." + letter) && (<LatexRender text={eval("question."+letter) || ''} />)}
           </div>
         ))}
-      </div>)
-      :
-      (<div></div>)
-    }
-
+      </div>
+    )}
   </div>)
 }
