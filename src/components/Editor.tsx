@@ -4,27 +4,33 @@ import { Sans } from "./editor/Sans";
 import { useState } from "react";
 import { LatexRender } from "./editor/latex";
 import { SubjectCode } from "../utils/types";
+import { useKeybinds, useSettings } from "../hooks";
 
 export function Editor({ questions, onUpdateQuestion, roundData, onUpdateRoundData, idx }: EditorProps) {
-
   // show MCQ, flags, isTossup, question, imageURL
   // add question, remove question
   // source, year, round, isRR, isHigh
   const [latex, setLatex] = useState(false);
+  const { settings } = useSettings();
   const question = idx >= 0 && questions && idx < questions.length ? questions[idx] : null;
+
+  useKeybinds(settings, { toggleLatex: () => setLatex((prev) => !prev) });
 
   return (
     <div>
       {
         question != null ? (
           <div>
-            <textarea
+            {!latex ? (<textarea
               value={question.question ?? ''}
               onChange={(e) => onUpdateQuestion(idx, {question: e.target.value})}
               rows={4}
               placeholder="Enter question text"
               className="w-full rounded-lg resize-none"
-            />
+            />)
+              :
+              (<LatexRender text={question.question || ''} />)
+            }
             {question.flags}
             <select
               value={question.isTossup ? "tossup" : "bonus"}
@@ -56,7 +62,6 @@ export function Editor({ questions, onUpdateQuestion, roundData, onUpdateRoundDa
               <option value="C">Chemistry</option>
             </select>
 
-            {latex && question.question && (<LatexRender text={question.question} />)}
             {question.isMC ? (
               <MCQ
                 question={question}

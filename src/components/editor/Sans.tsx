@@ -1,4 +1,5 @@
 import { SpecificEditorProps } from "../../utils/editing/props";
+import { LatexRender } from "./latex";
 
 function makeNewList(prev: string[] | null, idx: number, n: string) {
   if (prev) return prev.map((a, i) => ((i === idx) ? n : a));
@@ -17,13 +18,18 @@ export function Sans({ question, onUpdateQuestion, idx, latex } : SpecificEditor
       <div>
         {(question.Choices ?? []).map((choice, index) => (
           <div>
-            {index+1}:
-            <textarea
-              value={choice || ''}
-              className="resize-none"
-              rows={2}
-              onChange={(e) => onUpdateQuestion(idx, {Choices: makeNewList(question.Choices, index, e.target.value)})}
-            />
+            {index + 1}:
+            {latex ?
+              (
+                <textarea
+                  value={choice || ''}
+                  className="resize-none"
+                  rows={2}
+                  onChange={(e) => onUpdateQuestion(idx, { Choices: makeNewList(question.Choices, index, e.target.value) })}
+                />
+              ) : (
+                <LatexRender text={choice || ''} />
+            )}
           </div>
         ))}
         <br/>

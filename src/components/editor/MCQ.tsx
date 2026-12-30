@@ -21,14 +21,18 @@ export function MCQ({ question, onUpdateQuestion, idx, latex } : SpecificEditorP
         {['W', 'X', 'Y', 'Z'].map((letter) => (
           <div key={letter}>
             <label className="block text-xs font-medium text-gray-600 mb-1">{letter})</label>
+            {!latex ?
+              (
             <textarea
               value={eval("question." + letter) || ''}
               className="resize-none"
               rows={2}
               onChange={(e) => onUpdateQuestion(idx, letterToPartial(letter as "W" | "X" | "Y" | "Z", e.target.value))}
             />
-
-            {latex && eval("question." + letter) && (<LatexRender text={eval("question."+letter) || ''} />)}
+              )
+                :
+                (<LatexRender text={eval("question."+letter) || ''} />)
+            }
           </div>
         ))}
       </div>
