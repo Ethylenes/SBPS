@@ -5,6 +5,8 @@ export interface EditorProps {
   onUpdateQuestion: (index: number, delta: Partial<Question>) => void;
   roundData: RoundData;
   onUpdateRoundData: (delta: Partial<RoundData>) => void;
+  onAddQuestion: () => void;
+  onDelQuestion: () => void;
   idx: number;
 }
 

@@ -30,45 +30,51 @@ export default function App() {
   const [index, setIndex] = useState(-1);
   const hasQuestions = questions.length > 0;
 
-  const secondaryButton = "rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100";
-
+  const secondaryButton = "rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white";
 
   const goNext = () => setIndex((i) => Math.min(i + 1, questions.length - 1));
   const goPrev = () => setIndex((i) => Math.max(i - 1, -1));
 
   useKeybinds(settings, hasQuestions ? { nextQuestion: goNext, prevQuestion: goPrev } : {});
 
+  const handleAdd = () => {
+    addQuestion(index);
+    setIndex((i) => i + 1);
+  };
+
+  const handleDelete = () => {
+    deleteQuestion(index);
+    setIndex((i) => Math.min(i, questions.length - 2));
+  };
+
   return (
     <SettingsContext.Provider value={{ settings, setSettings }}>
       <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
         <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
+          <div className="flex items-center justify-between px-5 py-3">
             <h1 className="text-lg font-semibold">Science Bowl Packet Scraper</h1>
             <div className="flex gap-2">
               {hasQuestions && (
-                <button type="button" onClick={() => { resetState(); setIndex(-1) }} className={secondaryButton}>
+                <button type="button" onClick={() => { resetState(); setIndex(-1); }} className={secondaryButton}>
                   New file
-
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => setIsSettingsOpen(true)}
-                className={secondaryButton}
-              >
+              <button type="button" onClick={() => setIsSettingsOpen(true)} className={secondaryButton}>
                 Settings
               </button>
             </div>
           </div>
         </header>
 
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-8">
+        <main className="flex w-full flex-1 flex-col px-5 py-8">
           {hasQuestions ? (
             <Editor
               questions={questions}
               onUpdateQuestion={updateQuestion}
               roundData={roundData}
               onUpdateRoundData={updateRoundData}
+              onAddQuestion={handleAdd}
+              onDelQuestion={handleDelete}
               idx={index}
             />
           ) : (
@@ -78,32 +84,37 @@ export default function App() {
                 isProcessing={isProcessing}
                 hasContent={!!extractedText}
                 error={error}
-                resetState={() => { resetState(); setIndex(-1) }}
+                resetState={() => { resetState(); setIndex(-1); }}
               />
             </div>
           )}
         </main>
 
         {hasQuestions && (
-          <footer className="sticky bottom-0 border-t border-slate-200 bg-white">
-            <nav className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
-              <button type="button" className={secondaryButton} onClick={goPrev}>
-                Back
-              </button>
-              <span className="text-sm text-slate-500">
-                Question {index+1} of {questions.length}
-              </span>
-              <button
-                type="button"
-                className={`rounded-md ${index+1 < questions.length ? "bg-slate-600" : "bg-slate-400"} px-4 py-2 text-sm font-medium text-white ${index+1 < questions.length ? "hover:bg-slate-700" : "hover:bg-slate-500"}`}
-                onClick={goNext}
-              >
-                Next
-              </button>
-            </nav>
-            <progress value={index} max={(questions ?? []).length-1} />
-            <button onClick={() => { addQuestion(index);  setIndex((prev) => prev+1)}} className="rounded-lg bg-gray-500 px-5 mx-2">Add</button>
-            <button onClick={() => deleteQuestion(index)}>Del</button>
+          <footer className="sticky bottom-0 z-10 border-t border-slate-200 bg-white">
+            <progress
+              value={index + 1}
+              max={questions.length}
+              className="block h-1 w-full appearance-none [&::-moz-progress-bar]:bg-blue-600 [&::-webkit-progress-bar]:bg-slate-100 [&::-webkit-progress-value]:bg-blue-600"
+            />
+            <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-3 px-5 py-3">
+              <nav aria-label="Questions" className="flex items-center gap-3">
+                <button type="button" onClick={goPrev} disabled={index < 0} className={secondaryButton}>
+                  Back
+                </button>
+                <span className="min-w-[8rem] text-center text-sm tabular-nums text-slate-600">
+                  {index < 0 ? "Round details" : `${index + 1} of ${questions.length}`}
+                </span>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  disabled={index >= questions.length - 1}
+                  className="rounded-md bg-blue-700 px-6 py-2 text-sm font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next
+                </button>
+              </nav>
+            </div>
           </footer>
         )}
       </div>
@@ -117,13 +128,7 @@ export default function App() {
   );
 }
 
-function SettingsDrawer({
-  onClose,
-  children,
-}: {
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
+function SettingsDrawer({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

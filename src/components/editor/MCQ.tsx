@@ -1,5 +1,5 @@
 import { SpecificEditorProps } from "../../utils/editing/props";
-import { LatexRender } from "./latex";
+import { TextOrLatex } from "./Fields";
 
 function letterToPartial(l: "W" | "X" | "Y" | "Z", str: string) {
   switch (l) {
@@ -14,28 +14,24 @@ function letterToPartial(l: "W" | "X" | "Y" | "Z", str: string) {
   }
 }
 
+const LETTERS = ["W", "X", "Y", "Z"] as const;
+
 export function MCQ({ question, onUpdateQuestion, idx, latex } : SpecificEditorProps) {
-  return (<div>
-    {question !== null && (
-      <div>
-        {['W', 'X', 'Y', 'Z'].map((letter) => (
-          <div key={letter}>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{letter})</label>
-            {!latex ?
-              (
-            <textarea
-              value={eval("question." + letter) || ''}
-              className="resize-none"
-              rows={2}
-              onChange={(e) => onUpdateQuestion(idx, letterToPartial(letter as "W" | "X" | "Y" | "Z", e.target.value))}
-            />
-              )
-                :
-                (<LatexRender text={eval("question."+letter) || ''} />)
-            }
-          </div>
-        ))}
-      </div>
-    )}
-  </div>)
+  if (question === null) return null;
+
+  return (
+    <div className="space-y-2">
+      {LETTERS.map((letter) => (
+        <div key={letter} className="flex items-start gap-2">
+          <span className="w-6 pt-2 text-sm font-semibold text-slate-600">{letter}</span>
+          <TextOrLatex
+            value={question[letter] ?? ""}
+            latex={latex}
+            rows={1}
+            onChange={(v) => onUpdateQuestion(idx, letterToPartial(letter, v))}
+          />
+        </div>
+      ))}
+    </div>
+  )
 }
