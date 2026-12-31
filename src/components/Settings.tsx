@@ -15,6 +15,7 @@ const SECTION_KEYBINDS: Section = {
     { name: "clearQuestion", label: "Clear question" },
     { name: "exitInputRef", label: "Exit input" },
     { name: "toggleLatex", label: "Toggle LaTeX" },
+    { name: "removalMatches", label: "Remove" },
   ],
 }
 

@@ -6,6 +6,8 @@ export type Settings = {
   clearQuestion: string;
   exitInputRef: string;
   toggleLatex: string;
+
+  removalMatches: string;
   apiURL: string;
   apiKey: string;
   // toggle MCQ vs Short Ans
@@ -19,6 +21,7 @@ export const DEFAULT_SETTINGS: Settings = {
   clearQuestion: "c",
   exitInputRef: "CapsLock",
   toggleLatex: "q",
+  removalMatches: "",
   apiURL: "",
   apiKey: "",
 }

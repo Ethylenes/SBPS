@@ -20,7 +20,7 @@ export default function App() {
       return;
     }
     try {
-      setQuestions(parseQuestions(extractedText, [], false));
+      setQuestions(parseQuestions(extractedText, settings.removalMatches.split(','), false));
     } catch (err) {
       setQuestions([]);
       console.log(`Error occurred ${err}`);
