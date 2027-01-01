@@ -35,3 +35,31 @@ export type Question = {
   OrderMatters: boolean | null;
   Choices: string[] | null;
 }
+
+export interface ExportJsonType {
+  metadata: {
+    Source: string;
+    Year: number;
+    Round: number;
+    isHigh: boolean;
+    isRR: boolean;
+  };
+  questions: {
+    Index: number | null;
+    Flags: number[];
+    Subjectcode: SubjectCode | null;
+    isTossup: boolean;
+    isMC: boolean;
+    Question: string;
+    ImageURL: string | null;
+    W: string | null;
+    X: string | null;
+    Y: string | null;
+    Z: string | null;
+    AnsWXYZ: "W" | "X" | "Y" | "Z" | null;
+    Acc: string[] | null;
+    DoNotAcc: string[] | null;
+    OrderMatters: boolean | null;
+    Choices: string[] | null;
+  }[];
+}

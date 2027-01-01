@@ -1,8 +1,8 @@
-import { Question, RoundData } from "./types";
+import { ExportJsonType, Question, RoundData } from "./types";
 import { formatQuestions } from "./format";
 
 export function saveToJson(questions: Question[], metadata: RoundData) {
-  const data = {
+  const data: ExportJsonType = {
     metadata: {
       Source: metadata.source.trim(),
       Year: metadata.year,

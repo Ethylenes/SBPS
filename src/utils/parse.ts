@@ -1,14 +1,11 @@
-import { type Question } from "./types";
-import { getT, getSubjectcode, getMC, arms } from "./parsing";
-// function loadFromJson(jsonData: JsonData)
-// need to figure out the json format for exporting
+import { type Question, type RoundData } from "./types";
+import { getT, getSubjectcode, getMC, arms, loadFromJson } from "./parsing";
 
 function processRawQuestions(rawQuestions: string[], removalMatches: string[], isAllTossup: boolean) {
   const result: Question[] = [];
 
   for (let i = 0; i < rawQuestions.length; i++) {
     const isT = getT(i, isAllTossup);
-    const VB_loc = "";
     const flags: number[] = [];
 
     // clean up common unicode characters
@@ -31,9 +28,10 @@ function processRawQuestions(rawQuestions: string[], removalMatches: string[], i
   return result;
 }
 
-export function parseQuestions(extractedText: string, removalMatches: string[], isAllTossup: boolean): Question[] {
+export function parseQuestions(extractedText: string, removalMatches: string[], isAllTossup: boolean, updateRoundData: (data: Partial<RoundData>) => void): Question[] {
   if (extractedText.startsWith("JSON_DATA:")) {
     const jsonData = JSON.parse(extractedText.substring(10));
+    return loadFromJson(jsonData, updateRoundData); // currently unable to change
   } else {
     // split by TOSS UP and BONUS
     // ignore anything before the first TOSS UP

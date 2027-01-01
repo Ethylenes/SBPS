@@ -24,12 +24,12 @@ export default function App() {
       return;
     }
     try {
-      setQuestions(parseQuestions(extractedText, removalMatchesRef.current, false));
+      setQuestions(parseQuestions(extractedText, removalMatchesRef.current, false, updateRoundData));
     } catch (err) {
       setQuestions([]);
       console.log(`Error occurred ${err}`);
     }
-  }, [extractedText, setQuestions]); // do NOT put settings.removalMatches in dependency. changing it would undo any editing progress
+  }, [extractedText, setQuestions, updateRoundData]);
 
   const [index, setIndex] = useState(-1);
   const hasQuestions = questions.length > 0;
