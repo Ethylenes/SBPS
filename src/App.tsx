@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import { parseQuestions } from "./utils/parse";
 import { SettingsContext } from "./utils/context";
+import { saveToJson } from "./utils/export";
 import { usePdfExtractor, useEditQuestions, useSettings, useKeybinds, useEditRoundData } from "./hooks";
 
 import { Settings, FileUploader, Editor } from "./components";
@@ -14,18 +15,21 @@ export default function App() {
   const { questions, setQuestions, updateQuestion, deleteQuestion, addQuestion } = useEditQuestions();
   const { roundData, updateRoundData } = useEditRoundData();
 
+  const removalMatchesRef = useRef([]);
+  removalMatchesRef.current = settings.removalMatches.split(',');
+
   useEffect(() => {
     if (!extractedText) {
       setQuestions([]);
       return;
     }
     try {
-      setQuestions(parseQuestions(extractedText, settings.removalMatches.split(','), false));
+      setQuestions(parseQuestions(extractedText, removalMatchesRef.current, false));
     } catch (err) {
       setQuestions([]);
       console.log(`Error occurred ${err}`);
     }
-  }, [extractedText, setQuestions]);
+  }, [extractedText, setQuestions]); // do NOT put settings.removalMatches in dependency. changing it would undo any editing progress
 
   const [index, setIndex] = useState(-1);
   const hasQuestions = questions.length > 0;
@@ -54,6 +58,9 @@ export default function App() {
           <div className="flex items-center justify-between px-5 py-3">
             <h1 className="text-lg font-semibold">Science Bowl Packet Scraper</h1>
             <div className="flex gap-2">
+              <button type="button" onClick={() => saveToJson(questions, roundData)} className={secondaryButton}>
+                Export
+              </button>
               {hasQuestions && (
                 <button type="button" onClick={() => { resetState(); setIndex(-1); }} className={secondaryButton}>
                   New file

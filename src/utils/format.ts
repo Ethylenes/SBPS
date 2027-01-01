@@ -14,10 +14,7 @@ function formatQuestion(question: Question) {
       Acc: null,
       DoNotAcc: null,
       OrderMatters: null,
-      I: null,
-      II: null,
-      III: null,
-      IV: null,
+      Choices: null,
     }
   } else {
     return {
@@ -34,10 +31,7 @@ function formatQuestion(question: Question) {
       Y: null,
       Z: null,
       AnsWXYZ: null,
-      I: !question.imageURL ? null : question.I,
-      II: !question.imageURL ? null : question.II,
-      III: !question.imageURL ? null : question.III,
-      IV: !question.imageURL ? null : question.IV,
+      Choices: !question.Choices ? null : question.Choices
     }
   }
 }
